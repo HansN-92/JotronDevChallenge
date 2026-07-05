@@ -1,0 +1,6 @@
+@JotronDevChallenge_HostAddress = http://localhost:5216
+
+GET {{JotronDevChallenge_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

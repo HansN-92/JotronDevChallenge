@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jotron Certificate Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Certificate Manager</h1>
+        <nav>
+            <button onclick="showPage('list')">View Certificates</button>
+            <button onclick="showPage('upload')">Upload Certificate</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="page-list">
+            <h2>Certificates</h2>
+            <div class="filters">
+                <input type="text" id="search" placeholder="Search by certificate number..." oninput="loadCertificates()">
+                <select id="filterType" onchange="loadCertificates()">
+                    <option value="">All types</option>
+                    <option value="declaration">Declaration of Conformity</option>
+                    <option value="greenpassport">Green Passport</option>
+                    <option value="typeapproval">Type Approval</option>
+                    <option value="productcert">Product Certificate</option>
+                </select>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Certificate No.</th>
+                        <th>Notified Body</th>
+                        <th>Date of Issue</th>
+                        <th>Expiry Date</th>
+                        <th>File</th>
+                        <th>Download</th>
+                    </tr>
+                </thead>
+                <tbody id="certTable">
+                    <tr><td colspan="7">Loading...</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="page-upload" style="display:none">
+            <h2>Upload Certificate</h2>
+            <div id="uploadMsg"></div>
+            <div class="form-group">
+                <label>Certificate Type</label>
+                <select id="certType">
+                    <option value="declaration">Declaration of Conformity</option>
+                    <option value="greenpassport">Green Passport</option>
+                    <option value="typeapproval">Type Approval</option>
+                    <option value="productcert">Product Certificate</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Certificate Number</label>
+                <input type="text" id="certNumber" placeholder="e.g. CERT-2024-001">
+            </div>
+            <div class="form-group">
+                <label>Notified Body</label>
+                <input type="text" id="notifiedBody" placeholder="e.g. DNV GL">
+            </div>
+            <div class="form-group">
+                <label>Date of Issue</label>
+                <input type="date" id="dateOfIssue">
+            </div>
+            <div class="form-group">
+                <label>Expiry Date</label>
+                <input type="date" id="expiryDate">
+            </div>
+            <div class="form-group">
+                <label>File (PDF, JPG, PNG, DOCX)</label>
+                <input type="file" id="certFile" accept=".pdf,.jpg,.jpeg,.png,.docx">
+            </div>
+            <button onclick="uploadCertificate()">Upload</button>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
